@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+  {% if form.errors %}
+    <p>Invalid credentials</p>
+  {% endif %}
+  <div>
+      <form action="{% url 'login' %}" method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+{#        <label>#}
+{#          Username:#}
+{#          <input type="text" name="username">#}
+{#        </label>#}
+{#        <label>#}
+{#          Password:#}
+{#          <input type="password" name="password">#}
+{#        </label>#}
+        <br>
+        <input type="submit" value="Submit">
+
+      </form>
+    </div>
+{% endblock %}
