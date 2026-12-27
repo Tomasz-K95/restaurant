@@ -11,5 +11,5 @@ class Dish(models.Model):
     dish_type = models.ForeignKey(DishType, on_delete=models.CASCADE, related_name="dishes")
 
 class Cook(AbstractUser):
-    years_of_experience = models.IntegerField()
-    password = models.CharField(max_length=15)
+    years_of_experience = models.IntegerField(null=True, blank=True)
+
