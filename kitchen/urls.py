@@ -5,4 +5,4 @@ urlpatterns = [
     path("", index, name="index")
 ]
 
-app_name = "kitchen"
+app_name = "restaurant"

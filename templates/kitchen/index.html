@@ -1,0 +1,15 @@
+{%  extends 'base.html' %}
+
+{% block content %}
+  <h1>Distribute  tasks in your kitchen</h1>
+
+    <div>
+{#      <form action="{% url login %}" method="POST">#}
+        {% csrf_token %}
+        {{ form.as_p }}
+        <br>
+        <input type="submit" value="Submit">
+
+      </form>
+    </div>
+{% endblock %}
