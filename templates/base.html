@@ -14,7 +14,9 @@
   <div class="row">
 
     <div class="col-sm-2">
-{#      tu będzie side bar#}
+      {% block sidebar %}
+        {% include 'includes/sidebar.html' %}
+      {% endblock %}
     </div>
     <div class="col-sm-10 ">
       {% block content %}{% endblock %}
