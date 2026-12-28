@@ -1,0 +1,23 @@
+{%  extends 'base.html' %}
+
+{% block content %}
+  <h2>Dishes</h2>
+  <table class="table table-info">
+    <thead>
+      <tr>
+        <th>ID</th><th>Dish</th><th>Price</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for dish in dish_list %}
+        <tr>
+          <td>{{ dish.id }}</td>
+          <td>{{ dish.name }}</td>
+          <td>{{ dish.price }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+
+  </table>
+
+{% endblock %}

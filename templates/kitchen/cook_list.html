@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h2>Cook</h2>
+  <table class="table table-warning">
+    <thead>
+      <tr class="table-warning">
+        <th>ID</th><th>Username</th><th>Name</th>
+      </tr>
+    </thead>
+    <tbody>
+      {%  for cook in cook_list %}
+        <tr class="table-warning">
+          <td class="table-warning">{{ cook.id }}</td>
+          <td class="table-warning">{{ cook.username }}</td>
+          <td class="table-warning">{{ cook.first_name }} {{ cook.last_name }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+
+
+  </table>
+
+{% endblock %}
