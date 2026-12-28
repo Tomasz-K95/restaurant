@@ -1,7 +1,12 @@
 {%  extends 'base.html' %}
 
 {% block content %}
-  <h2>Dishes</h2>
+   <br>
+ <div class="d-flex justify-content-between align-items-center mb-3">
+  <h3 class="mb-0">Dishes</h3>
+  <a class="btn btn-primary" type="button" href="{% url 'restaurant:dish-create' %}">Add new</a>
+</div>
+
   <table class="table table-info">
     <thead>
       <tr>
