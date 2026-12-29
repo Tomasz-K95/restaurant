@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h3>Cook: {{ cook.username }}</h3>
+  <h4>
+    <ul>
+      <li>Fullname: {{ cook.first_name }} {{ cook.last_name }}</li>
+      <li>Years of experience: {{ cook.years_of_experience }}</li>
+      <li>Speciality: {{ cook.speciality }}</li>
+    </ul>
+  </h4>
+{% endblock %}

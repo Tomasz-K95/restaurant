@@ -10,16 +10,17 @@
   <table class="table table-warning">
     <thead>
       <tr class="table-warning">
-        <th>ID</th><th>Username</th><th>Name</th><th>Spetiality</th><th>Experience</th>
+        <th>ID</th><th>Username</th><th>Name</th><th>Specialty</th><th>Experience</th>
       </tr>
     </thead>
     <tbody>
       {%  for cook in cook_list %}
         <tr class="table-warning">
-          <td class="table-warning">{{ cook.id }}</td>
-          <td class="table-warning">{{ cook.username }}</td>
+          <td class="table-warning"><a href="{% url "restaurant:cook-detail" pk=cook.id %}">{{ cook.id }}</a></td>
+          <td class="table-warning"><a href="{% url "restaurant:cook-detail" pk=cook.id %}">{{ cook.username }}</a></td>
           <td class="table-warning">{{ cook.first_name }} {{ cook.last_name }}</td>
-          <td class="table-warning>">{{ cook.years_of_experience }}</td>
+          <td class="table-warning">{{ cook.specialty }}</td>
+          <td class="table-warning">{{ cook.years_of_experience }}</td>
         </tr>
       {% endfor %}
     </tbody>

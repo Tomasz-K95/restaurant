@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+
+{% block content %}
+  <h3>Dish: {{ dish.name }}</h3>
+  <ul>
+    <li>Name: {{ dish.name }}</li>
+    <li>Price: {{ dish.price }}</li>
+    <li>Type: {{ dish.type }}</li>
+    <li>Description: {{ dish.description }}</li>
+  </ul>
+{%  endblock %}
