@@ -29,14 +29,21 @@ def cook_detail_view(request: HttpRequest, pk:int) -> HttpResponse:
 
 class CookCreateView(generic.CreateView):
     model = get_user_model()
-    fields = ("username", "password", "first_name", "last_name", "email", "years_of_experience")
+    fields = ("username", "password", "first_name", "last_name", "email", "years_of_experience", "specialty",)
     success_url = reverse_lazy("restaurant:cook-list")
 
 
-# class CookUpdateView(generic.UpdateView):
-#     model = Cook
-#     fields = ("username", "password", "first_name", "last_name", "email", "years_of_experience",)
-#     success_url = reverse_lazy("restaurant:cook-list")
+class CookUpdateView(generic.UpdateView):
+    model = Cook
+    fields = ("username", "password", "first_name", "last_name", "email", "years_of_experience", "specialty",)
+    success_url = reverse_lazy("restaurant:cook-list")
+    template_name = "kitchen/cook_form.html"
+
+
+class CookDeleteView(generic.DeleteView):
+    model = get_user_model()
+    success_url = reverse_lazy("restaurant:cook-list")
+
 
 class DishListView(generic.ListView):
     model = Dish
@@ -50,6 +57,11 @@ def dish_detail_view(request: HttpRequest, pk: int) -> HttpResponse:
         "dish": dish
     }
     return render(request, "kitchen/dsih_detail.html", context=context)
+
+
+class DishDeleteView(generic.DeleteView):
+    model = Dish
+    success_url = reverse_lazy("restaurant:dish-list")
 
 
 class DishCreateView(generic.CreateView):
