@@ -17,7 +17,6 @@ from kitchen.views import (index,
 
 urlpatterns = [
     path("", index, name="index"),
-    path("accounts/", include("django.contrib.auth.urls")),
     path("dish/list/", DishListView.as_view(), name="dish-list"),
     path("dish/create/", DishCreateView.as_view(), name="dish-create"),
     path("dish/<int:pk>/", dish_detail_view, name="dish-detail" ),
@@ -29,7 +28,7 @@ urlpatterns = [
     path("cook/<int:pk>/", cook_detail_view, name="cook-detail"),
     path("cook/<int:pk>/update/", CookUpdateView.as_view(), name="cook-update"),
     path("cook/<int:pk>/delete/", CookDeleteView.as_view(), name="cook-delete")
-    ] + static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
+    ]
 
 
 app_name = "restaurant"

@@ -13,14 +13,30 @@
 {#  </li>#}
 {#</ul>#}
 
+<ul class="sidebar-nav list-group">
+  {% if user.is_authenticated %}
+    <li class="list-group-item">User: <a href="{{ user.get_absolute_url }}">{{ user.get_username }}</a></li>
+{#    <li class="list-group-item"><a href="{% url 'logout'%}?next={{request.path}}">Logout</a></li>#}
+    <li class="list-group-item">
+      <form method="post" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <input type="hidden"">
+        <button type="submit" class="btn btn-link p-0">Logout</button>
+      </form>
+    </li>
+  {% else %}
+    <li class="list-group-item"><a href="{% url 'login'%}?next={{request.path}}">Login</a></li>
+  {% endif %}
 
 
-<div class="list-group">
-  <a href="{% url 'restaurant:index' %}" class="list-group-item list-group-item-action active" aria-current="true">
-    Home page
-  </a>
-  <a href="{% url 'restaurant:cook-list' %}" class="list-group-item list-group-item-action">All cooks</a>
-  <a href="{% url 'restaurant:dish-list' %}" class="list-group-item list-group-item-action">All dishes</a>
-  <a href="{% url 'restaurant:dish_type-list' %}" class="list-group-item list-group-item-action">All types</a>
-{#  <a href="#" class="list-group-item list-group-item-action disabled" aria-disabled="true">A disabled link item</a>#}
-</div>
+
+  <div class="list-group">
+    <a href="{% url 'restaurant:index' %}" class="list-group-item list-group-item-action active" aria-current="true">
+      Home page
+    </a>
+    <a href="{% url 'restaurant:cook-list' %}" class="list-group-item list-group-item-action">All cooks</a>
+    <a href="{% url 'restaurant:dish-list' %}" class="list-group-item list-group-item-action">All dishes</a>
+    <a href="{% url 'restaurant:dish_type-list' %}" class="list-group-item list-group-item-action">All types</a>
+  {#  <a href="#" class="list-group-item list-group-item-action disabled" aria-disabled="true">A disabled link item</a>#}
+  </div>
+</ul>

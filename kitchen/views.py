@@ -1,4 +1,6 @@
-from django.contrib.auth import get_user_model
+from django.contrib.auth import get_user_model, logout
+from django.contrib.auth.mixins import LoginRequiredMixin
+from django.contrib.auth.decorators import login_required
 from django.http import HttpRequest, HttpResponse
 from django.shortcuts import render
 from django.urls import reverse_lazy
@@ -8,17 +10,20 @@ from kitchen.models import (Cook,
                             Dish,
                             DishType)
 
+
+@login_required()
 def index(request):
     context  = {}
     return render(request,"kitchen/index.html", context=context)
 
 
-class CookListView(generic.ListView):
+class CookListView(LoginRequiredMixin,generic.ListView):
     model = Cook
     queryset = Cook.objects.all()
     template_name = "kitchen/cook_list.html"
 
 
+@login_required()
 def cook_detail_view(request: HttpRequest, pk:int) -> HttpResponse:
     cook =Cook.objects.get(id=pk)
     context = {
@@ -27,30 +32,31 @@ def cook_detail_view(request: HttpRequest, pk:int) -> HttpResponse:
     return render(request, "kitchen/cook_detail.html", context=context)
 
 
-class CookCreateView(generic.CreateView):
+class CookCreateView(LoginRequiredMixin,generic.CreateView):
     model = get_user_model()
     fields = ("username", "password", "first_name", "last_name", "email", "years_of_experience", "specialty",)
     success_url = reverse_lazy("restaurant:cook-list")
 
 
-class CookUpdateView(generic.UpdateView):
+class CookUpdateView(LoginRequiredMixin, generic.UpdateView):
     model = Cook
     fields = ("username", "password", "first_name", "last_name", "email", "years_of_experience", "specialty",)
     success_url = reverse_lazy("restaurant:cook-list")
     template_name = "kitchen/cook_form.html"
 
 
-class CookDeleteView(generic.DeleteView):
+class CookDeleteView(LoginRequiredMixin, generic.DeleteView):
     model = get_user_model()
     success_url = reverse_lazy("restaurant:cook-list")
 
 
-class DishListView(generic.ListView):
+class DishListView(LoginRequiredMixin, generic.ListView):
     model = Dish
     queryset = Dish.objects.all()
     template_name = "kitchen/dish_list.html"
 
 
+@login_required()
 def dish_detail_view(request: HttpRequest, pk: int) -> HttpResponse:
     dish = Dish.objects.get(id=pk)
     context  = {
@@ -59,24 +65,24 @@ def dish_detail_view(request: HttpRequest, pk: int) -> HttpResponse:
     return render(request, "kitchen/dsih_detail.html", context=context)
 
 
-class DishDeleteView(generic.DeleteView):
+class DishDeleteView(LoginRequiredMixin, generic.DeleteView):
     model = Dish
     success_url = reverse_lazy("restaurant:dish-list")
 
 
-class DishCreateView(generic.CreateView):
+class DishCreateView(LoginRequiredMixin, generic.CreateView):
     model = Dish
     form_class = DishForm
     success_url = reverse_lazy("restaurant:dish-list")
 
 
-class DishTypeListView(generic.ListView):
+class DishTypeListView(LoginRequiredMixin, generic.ListView):
     model = DishType
     queryset = DishType.objects.all()
     template_name = "kitchen/dish-type_list.html"
 
 
-class DishTypeCreateView(generic.CreateView):
+class DishTypeCreateView(LoginRequiredMixin, generic.CreateView):
     model = DishType
     form_class = DishTypeForm
     success_url = reverse_lazy("restaurant:dish_type-list")
