@@ -21,6 +21,7 @@ class CookListView(LoginRequiredMixin,generic.ListView):
     model = Cook
     queryset = Cook.objects.all()
     template_name = "kitchen/cook_list.html"
+    paginate_by = 5
 
 
 @login_required()
@@ -54,6 +55,7 @@ class DishListView(LoginRequiredMixin, generic.ListView):
     model = Dish
     queryset = Dish.objects.all()
     template_name = "kitchen/dish_list.html"
+    paginate_by = 10
 
 
 @login_required()
@@ -86,6 +88,7 @@ class DishTypeListView(LoginRequiredMixin, generic.ListView):
     model = DishType
     queryset = DishType.objects.all()
     template_name = "kitchen/dish-type_list.html"
+    paginate_by = 10
 
 
 class DishTypeCreateView(LoginRequiredMixin, generic.CreateView):
