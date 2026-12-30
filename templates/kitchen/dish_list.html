@@ -10,7 +10,7 @@
   <table class="table table-info">
     <thead>
       <tr>
-        <th>ID</th><th>Dish</th><th>Price</th>
+        <th>ID</th><th>Dish</th><th>Price</th><th>Update</th><th>Delete</th>
       </tr>
     </thead>
     <tbody>
@@ -19,6 +19,8 @@
           <td>{{ dish.id }}</td>
           <td><a href="{% url 'restaurant:dish-detail' pk=dish.id %}"> {{ dish.name }}</a></td>
           <td>{{ dish.price }}</td>
+          <td><a class="btn btn-secondary link-to-page" href="{% url 'restaurant:dish-update' pk=dish.id %}">Update</a></td>
+          <td><a class="btn btn-danger link-to-page" href="{% url 'restaurant:dish-delete' pk=dish.id %}">Delete</a></td>
         </tr>
       {% endfor %}
     </tbody>

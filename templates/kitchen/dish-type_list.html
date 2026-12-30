@@ -10,14 +10,15 @@
   <table class="table">
     <thead>
       <tr>
-        <th>No.</th><th>Type name</th>
+        <th>No.</th><th>Type name</th><th>Delete</th>
       </tr>
     </thead>
     <tbody>
       {% for type in dishtype_list %}
         <tr>
-          <th>{{ type.id }}</th>
-          <th>{{ type.name }}</th>
+          <td>{{ type.id }}</td>
+          <td>{{ type.name }}</td>
+          <td><a href="{% url 'restaurant:dish_type-delete' pk=type.id %}" class="btn btn-danger link-to-page">Delete</a></td>
         </tr>
       {% endfor %}
     </tbody>

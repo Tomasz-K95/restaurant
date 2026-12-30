@@ -10,7 +10,7 @@
   <table class="table table-warning">
     <thead>
       <tr class="table-warning">
-        <th>ID</th><th>Username</th><th>Name</th><th>Specialty</th><th>Experience</th>
+        <th>ID</th><th>Username</th><th>Name</th><th>Specialty</th><th>Experience</th><th>Update</th><th>Delete</th>
       </tr>
     </thead>
     <tbody>
@@ -21,6 +21,8 @@
           <td class="table-warning">{{ cook.first_name }} {{ cook.last_name }}</td>
           <td class="table-warning">{{ cook.specialty }}</td>
           <td class="table-warning">{{ cook.years_of_experience }}</td>
+          <td class="table-warning"><a class="btn btn-secondary link-to-page" href="{%  url 'restaurant:cook-update' pk=cook.id%}">Update</a></td>
+          <td class="table-warning"><a class="btn btn-danger link-to-page" href="{%  url 'restaurant:cook-delete' pk=cook.id%}">Delete</a></td>
         </tr>
       {% endfor %}
     </tbody>
