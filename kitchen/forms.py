@@ -17,3 +17,11 @@ class DishTypeForm(forms.ModelForm):
     class Meta:
         model = DishType
         fields = ("name",)
+
+
+class CookSearchForm(forms.Form):
+    username = forms.CharField(
+        max_length=250,
+        required=False,
+        label="",
+        widget=forms.TextInput(attrs={"placeholder":"Search"}))

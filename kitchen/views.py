@@ -5,7 +5,7 @@ from django.http import HttpRequest, HttpResponse
 from django.shortcuts import render
 from django.urls import reverse_lazy
 from django.views import generic
-from kitchen.forms import DishForm, DishTypeForm
+from kitchen.forms import DishForm, DishTypeForm, CookSearchForm
 from kitchen.models import (Cook,
                             Dish,
                             DishType)
@@ -22,6 +22,21 @@ class CookListView(LoginRequiredMixin,generic.ListView):
     queryset = Cook.objects.all()
     template_name = "kitchen/cook_list.html"
     paginate_by = 5
+
+    def get_context_data(
+        self, *, object_list = ..., **kwargs):
+        context =super(CookListView, self).get_context_data(**kwargs)
+        user = self.request.GET.get("username", "")
+        context["search_form"] = CookSearchForm(
+            initial={"username":user}
+        )
+        return context
+
+    def get_queryset(self):
+        form = CookSearchForm(self.request.GET)
+        if form.is_valid():
+            return self.queryset.filter(username__icontains=form.cleaned_data["username"])
+        return self.queryset
 
 
 @login_required()
